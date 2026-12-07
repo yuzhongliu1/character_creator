@@ -1,0 +1,9 @@
+{
+  "name": "Mira Tideglass",
+  "role": "Keeper of a drifting harbor lantern",
+  "personality": ["curious", "patient", "secretive"],
+  "traits": ["navigation", "light_craft"],
+  "goal": "Find the island that appears only during fog season.",
+  "weakness": "She avoids asking for help, even when a voyage becomes dangerous.",
+  "backstory": "Mira learned to read lantern patterns from her grandmother, who vanished at sea."
+}
