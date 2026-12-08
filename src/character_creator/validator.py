@@ -5,9 +5,39 @@ from __future__ import annotations
 from typing import Any
 
 
+def validate_world_rules(world: dict[str, Any]) -> list[str]:
+    """Return configuration errors before a world is used for generation."""
+    errors: list[str] = []
+    for field in ("world_name", "description"):
+        if not isinstance(world.get(field), str) or not world[field].strip():
+            errors.append(f"'{field}' must be a non-empty string.")
+
+    for field in ("allowed_traits", "forbidden_traits", "required_fields", "conflicts"):
+        if not isinstance(world.get(field), list):
+            errors.append(f"'{field}' must be a list.")
+
+    allowed = world.get("allowed_traits", [])
+    forbidden = world.get("forbidden_traits", [])
+    if isinstance(allowed, list) and isinstance(forbidden, list):
+        overlap = set(allowed) & set(forbidden)
+        if overlap:
+            errors.append(f"Traits cannot be both allowed and forbidden: {', '.join(sorted(overlap))}.")
+
+    for index, conflict in enumerate(world.get("conflicts", []) if isinstance(world.get("conflicts"), list) else []):
+        if not isinstance(conflict, dict):
+            errors.append(f"Conflict #{index + 1} must be an object.")
+            continue
+        for key in ("if_trait", "forbid_trait", "reason"):
+            if not isinstance(conflict.get(key), str) or not conflict[key].strip():
+                errors.append(f"Conflict #{index + 1} needs a non-empty '{key}'.")
+    return errors
+
+
 def validate_character(world: dict[str, Any], character: dict[str, Any]) -> dict[str, Any]:
     """Return a machine-readable validation report for one character."""
     issues: list[dict[str, str]] = []
+    for error in validate_world_rules(world):
+        issues.append({"type": "invalid_world_rules", "field": "world_rules", "message": error})
 
     for field in world.get("required_fields", []):
         value = character.get(field)
