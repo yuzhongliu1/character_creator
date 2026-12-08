@@ -13,14 +13,26 @@ MODEL = "deepseek-v4-pro"
 
 
 def load_api_key(name: str = "DEEPSEEK_API_KEY") -> str:
+    api_key = os.getenv(name)
+    if api_key:
+        return api_key
+
+    try:
+        import streamlit as st
+
+        api_key = st.secrets.get(name, "")
+        if api_key:
+            return str(api_key)
+    except Exception:
+        pass
+
     env_file = Path(__file__).parent / ".env"
     if env_file.exists():
         for line in env_file.read_text(encoding="utf-8").splitlines():
             key, separator, value = line.partition("=")
             if separator and key.strip() and not key.strip().startswith("#"):
                 os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
-    api_key = os.getenv(name)
-    return api_key or ""
+    return os.getenv(name, "")
 
 
 def ask_deepseek(system_prompt: str, user_prompt: str, temperature: float = 0.7) -> str:
