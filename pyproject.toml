@@ -10,11 +10,11 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+web = ["streamlit>=1.40,<2"]
+
 [project.scripts]
-character-creator = "character_creator.cli:main"
+character-creator = "cli:main"
 
 [tool.setuptools]
-package-dir = {"" = "src"}
-
-[tool.setuptools.packages.find]
-where = ["src"]
+py-modules = ["cli", "validator"]

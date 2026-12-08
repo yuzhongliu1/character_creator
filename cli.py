@@ -7,12 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-try:
-    # Package mode: python -m character_creator ...
-from .validator import validate_character, validate_world_rules
-except ImportError:
-    # Direct-file mode: python src/character_creator/cli.py ...
-    from validator import validate_character, validate_world_rules
+from validator import validate_character, validate_world_rules
 
 
 def load_json(path: Path) -> dict[str, Any]:
