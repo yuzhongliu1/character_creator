@@ -6,7 +6,8 @@ from pathlib import Path
 from typing import Any
 import engine
 import worldpack
-from associations import draft_cards, finalize_character, generate_image, generate_image_prompt
+from api_client import generate_image
+from character_generation import draft_cards, finalize_character, generate_image_prompt
 
 PROJECT_DIR = Path(__file__).parent
 CHARACTER_PATH = PROJECT_DIR / "output" / "final_character.json"
