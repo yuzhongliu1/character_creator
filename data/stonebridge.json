@@ -1,0 +1,322 @@
+{
+  "id": "stonebridge",
+  "name": "Kingdom of Stonebridge",
+  "tone": ["high fantasy", "kingdom borderland", "magic with rules"],
+  "premise": "Magic, divine power and old contracts are all real, and all of them keep to their own rules. What does not belong in this world is not power itself but combinations that break the rules: an elf does not sign a devil's contract, the temple does not take half-orcs, and a wizard cannot lift a greataxe.",
+
+  "phonology": {
+    "onsets": ["b", "br", "c", "d", "dr", "f", "g", "gr", "h", "k", "l", "m", "n", "r", "s", "t", "th", "v", "w", "y"],
+    "vowels": ["a", "e", "i", "o", "u", "ae", "ai", "ia", "o"],
+    "codas": ["l", "m", "n", "r", "s", "th", "nd", "rk", "ll", ""],
+    "banned": ["'", "qw", "xx", "ü"],
+    "syllables": [2, 3],
+    "surnames": ["Ashford", "Brightwater", "Coalbarrow", "Duskvane", "Emberlin", "Fairholt",
+                 "Gallowsend", "Hollowmere", "Ironbrook", "Kestrel", "Longstride", "Marrowgate",
+                 "Northwatch", "Oakhollow", "Pike", "Quarry", "Redmayne", "Stonehand",
+                 "Thornbury", "Westfall"]
+  },
+
+  "races": [
+    {
+      "id": "human", "name": "Human", "weight": 1.5,
+      "note": "The most numerous. Expert at nothing, excluded from nothing.",
+      "favor": []
+    },
+    {
+      "id": "elf", "name": "Elf", "weight": 0.9,
+      "note": "Long-lived enough to have seen everything, and in no hurry about any of it.",
+      "favor": ["eagleeye", "charm_song", "foresight", "seelie"]
+    },
+    {
+      "id": "dwarf", "name": "Dwarf", "weight": 1.0,
+      "note": "Raised in stone and distrustful of anything that moves, trees and boats included.",
+      "favor": ["ironskin", "shieldwall", "painless", "tireless"]
+    },
+    {
+      "id": "halfling", "name": "Halfling", "weight": 0.8,
+      "note": "Small, lucky, and reluctant to be pulled into anything large.",
+      "favor": ["silentstep", "lockpick", "seelie"]
+    },
+    {
+      "id": "half_orc", "name": "Half-orc", "weight": 0.7,
+      "note": "Neither side fully claims them, so most of them rely on themselves.",
+      "favor": ["rage", "painless", "warcry", "tracking"]
+    },
+    {
+      "id": "tiefling", "name": "Tiefling", "weight": 0.6,
+      "note": "There is someone else's debt in the blood, and it is the first thing anyone sees.",
+      "favor": ["pact_eye", "firehand", "whisper", "seelie"]
+    }
+  ],
+
+  "classes": [
+    {
+      "id": "fighter", "name": "Fighter", "weight": 1.4,
+      "weapons": ["longsword", "greatsword", "battleaxe", "warhammer", "spear", "shield"],
+      "abilities": ["warcry", "ironskin", "shieldwall", "tireless"]
+    },
+    {
+      "id": "wizard", "name": "Wizard", "weight": 1.2,
+      "weapons": ["staff", "wand", "dagger"],
+      "abilities": ["magic_missile", "invisibility", "firehand", "foresight"]
+    },
+    {
+      "id": "rogue", "name": "Rogue", "weight": 1.1,
+      "weapons": ["dagger", "shortsword", "crossbow", "rapier"],
+      "abilities": ["lockpick", "invisibility", "seelie", "silentstep"]
+    },
+    {
+      "id": "cleric", "name": "Cleric", "weight": 1.0,
+      "weapons": ["warhammer", "mace", "staff", "shield"],
+      "abilities": ["healing", "oracle", "sensedead", "sanctuary"]
+    },
+    {
+      "id": "ranger", "name": "Ranger", "weight": 1.0,
+      "weapons": ["longbow", "spear", "shortsword", "dagger"],
+      "abilities": ["eagleeye", "beasttongue", "tracking", "silentstep"]
+    },
+    {
+      "id": "bard", "name": "Bard", "weight": 0.9,
+      "weapons": ["rapier", "shortsword", "wand", "dagger"],
+      "abilities": ["charm_song", "seelie", "inspire", "invisibility"]
+    },
+    {
+      "id": "paladin", "name": "Paladin", "weight": 0.8,
+      "weapons": ["longsword", "greatsword", "warhammer", "shield"],
+      "abilities": ["smite", "sanctuary", "oathbound", "healing"]
+    },
+    {
+      "id": "druid", "name": "Druid", "weight": 0.7,
+      "weapons": ["staff", "shortsword", "sling"],
+      "abilities": ["beasttongue", "shapeshift", "healing", "weathersense"]
+    },
+    {
+      "id": "sorcerer", "name": "Sorcerer", "weight": 0.7,
+      "weapons": ["staff", "wand", "dagger"],
+      "abilities": ["firehand", "magic_missile", "bloodline", "wildmagic"]
+    },
+    {
+      "id": "monk", "name": "Monk", "weight": 0.6,
+      "weapons": ["quarterstaff", "shortsword", "unarmed"],
+      "abilities": ["silentstep", "tireless", "chi", "foresight"]
+    },
+    {
+      "id": "barbarian", "name": "Barbarian", "weight": 0.8,
+      "weapons": ["greatsword", "battleaxe", "spear", "greatclub"],
+      "abilities": ["rage", "painless", "warcry", "tireless"]
+    },
+    {
+      "id": "warlock", "name": "Warlock", "weight": 0.6,
+      "weapons": ["wand", "dagger", "rapier"],
+      "abilities": ["pact_eye", "whisper", "firehand", "invisibility"]
+    }
+  ],
+
+  "weapons": {
+    "longsword": "Longsword", "greatsword": "Greatsword", "battleaxe": "Battleaxe",
+    "warhammer": "Warhammer", "spear": "Spear", "shield": "Shield", "staff": "Staff",
+    "wand": "Wand", "dagger": "Dagger", "shortsword": "Shortsword", "crossbow": "Crossbow",
+    "rapier": "Rapier", "longbow": "Longbow", "mace": "Mace", "sling": "Sling",
+    "quarterstaff": "Quarterstaff", "greatclub": "Greatclub", "unarmed": "Unarmed"
+  },
+
+  "abilities": {
+    "warcry": {
+      "name": "Battle Cry",
+      "cost": ["three hours of silence afterwards", "it carries further than you meant"]
+    },
+    "ironskin": {
+      "name": "Iron Skin",
+      "cost": ["you move half a beat behind your own intent", "skin that does not heal faster than iron"]
+    },
+    "shieldwall": {
+      "name": "Shield Wall",
+      "cost": ["once you set, you cannot move", "whoever stands behind you has to keep standing"]
+    },
+    "tireless": {
+      "name": "Tireless",
+      "cost": ["stop and you drop", "you do not remember resting"]
+    },
+    "magic_missile": {
+      "name": "Magic Missile",
+      "cost": ["every casting is memorised fresh", "never the same notebook twice"]
+    },
+    "invisibility": {
+      "name": "Invisibility",
+      "cost": ["you cannot hear yourself while invisible", "a few minutes of blindness when it ends"]
+    },
+    "firehand": {
+      "name": "Fire Hand",
+      "cost": ["your hand is always hot", "everything you touch keeps the mark"]
+    },
+    "foresight": {
+      "name": "Foresight",
+      "cost": ["you see it once, then it is spent", "what you see is the blow that lands"]
+    },
+    "lockpick": {
+      "name": "Lockpick",
+      "cost": ["a lock you open never closes again", "your fingers keep shaking"]
+    },
+    "seelie": {
+      "name": "See Lies",
+      "cost": ["good intent and bad arrive together", "the headache stays"]
+    },
+    "silentstep": {
+      "name": "Silent Step",
+      "cost": ["no one can call you back either", "your own footsteps arrive late"]
+    },
+    "healing": {
+      "name": "Healing Hand",
+      "cost": ["those you heal dream of you", "it takes some of your warmth"]
+    },
+    "oracle": {
+      "name": "Oracle",
+      "cost": ["the god answers once, and a wrong question is still an answer", "you forget the question afterwards"]
+    },
+    "sensedead": {
+      "name": "Sense Dead",
+      "cost": ["you cannot tell sleeping from dead", "your own heartbeat skips with theirs"]
+    },
+    "sanctuary": {
+      "name": "Sanctuary",
+      "cost": ["whoever you shelter cannot leave your sight", "you stand outside it"]
+    },
+    "eagleeye": {
+      "name": "Eagle Eye",
+      "cost": ["too far, and near things blur", "looking too long makes you dizzy"]
+    },
+    "beasttongue": {
+      "name": "Beast Tongue",
+      "cost": ["animals keep accounts, and grudges", "you start picking up their calls"]
+    },
+    "tracking": {
+      "name": "Tracking",
+      "cost": ["only a road walked once", "the one you track turns back for you"]
+    },
+    "charm_song": {
+      "name": "Charming Song",
+      "cost": ["you believe it too", "listeners remember your face"]
+    },
+    "inspire": {
+      "name": "Inspire",
+      "cost": ["whoever inspires cannot flinch", "afterwards you need to be alone"]
+    },
+    "smite": {
+      "name": "Divine Smite",
+      "cost": ["only against the genuinely guilty", "your hands shake afterwards"]
+    },
+    "oathbound": {
+      "name": "Oathbound",
+      "cost": ["the oath is written and no word can change", "break it once and all of it goes"]
+    },
+    "shapeshift": {
+      "name": "Shapeshift",
+      "cost": ["you forget one thing on the way back", "only trees that already grow here"]
+    },
+    "weathersense": {
+      "name": "Weather Sense",
+      "cost": ["one day ahead, no more", "the smell of rain makes you ill"]
+    },
+    "bloodline": {
+      "name": "Bloodline",
+      "cost": ["once shown, it will not hide", "people know which branch you are from"]
+    },
+    "wildmagic": {
+      "name": "Wild Magic",
+      "cost": ["the result is always a little larger", "you are left voiceless"]
+    },
+    "chi": {
+      "name": "Chi",
+      "cost": ["spend it and the strength is gone", "same hour every day, no exceptions"]
+    },
+    "rage": {
+      "name": "Rage",
+      "cost": ["you do not remember what you did", "you will not recognise friends"]
+    },
+    "painless": {
+      "name": "Painless",
+      "cost": ["you cannot tell how bad it is", "you keep going until you drop"]
+    },
+    "pact_eye": {
+      "name": "Pact Eye",
+      "cost": ["you see the contract, and your name in it", "they see you too"]
+    },
+    "whisper": {
+      "name": "Whisper",
+      "cost": ["what you hear cannot be repeated", "whoever whispers remembers your name"]
+    }
+  },
+
+  "traits": {
+    "pool": [
+      "proud", "silent", "suspicious", "warm", "cutting", "generous", "keeps a grudge", "greedy",
+      "keeps their word", "boastful", "cautious", "reckless", "fastidious", "unkempt",
+      "devout", "blasphemous", "lustful", "chaste", "afraid to die", "unafraid to die",
+      "fond of horses", "afraid of water", "a good liar", "a poor liar", "nosy", "asks nothing",
+      "protective", "cold", "quick to laugh", "slow to speak", "remembers everything",
+      "forgets everything", "drinks", "never drinks", "superstitious", "godless",
+      "kind to children", "dislikes children", "sings", "walks quietly"
+    ],
+    "pick": 3
+  },
+
+  "traits_allow": {
+    "fighter": ["proud", "silent", "keeps their word", "reckless", "cautious", "keeps a grudge",
+                "protective", "cold", "unafraid to die", "afraid to die", "boastful", "drinks",
+                "godless", "kind to children", "generous", "cutting", "asks nothing", "fond of horses"],
+    "wizard": ["proud", "silent", "suspicious", "cautious", "fastidious", "superstitious", "godless",
+               "remembers everything", "forgets everything", "nosy", "slow to speak", "cutting",
+               "blasphemous", "afraid to die", "unkempt", "chaste", "asks nothing", "boastful"],
+    "rogue": ["silent", "suspicious", "greedy", "a good liar", "a poor liar", "cautious", "nosy",
+              "asks nothing", "cold", "quick to laugh", "drinks", "walks quietly", "protective",
+              "slow to speak", "keeps a grudge", "generous", "afraid to die", "forgets everything"],
+    "cleric": ["devout", "generous", "keeps their word", "silent", "kind to children", "superstitious",
+               "godless", "chaste", "lustful", "cutting", "cold", "cautious", "suspicious", "nosy",
+               "slow to speak", "warm", "proud", "afraid to die"],
+    "ranger": ["silent", "suspicious", "cautious", "fond of horses", "asks nothing", "walks quietly",
+               "afraid of water", "remembers everything", "kind to children", "godless",
+               "superstitious", "drinks", "generous", "slow to speak", "cutting", "proud"],
+    "bard": ["warm", "boastful", "quick to laugh", "lustful", "a good liar", "nosy", "drinks", "sings",
+             "proud", "forgets everything", "suspicious", "generous", "cutting", "godless",
+             "unkempt", "afraid to die", "asks nothing", "kind to children"],
+    "paladin": ["devout", "keeps their word", "proud", "protective", "unafraid to die", "chaste",
+                "generous", "cutting", "cold", "cautious", "asks nothing", "kind to children",
+                "slow to speak", "silent", "superstitious", "fond of horses", "afraid to die",
+                "keeps a grudge"],
+    "druid": ["silent", "suspicious", "generous", "afraid of water", "superstitious", "godless",
+              "asks nothing", "slow to speak", "cautious", "cutting", "cold", "kind to children",
+              "unkempt", "forgets everything", "remembers everything", "proud", "afraid to die",
+              "fond of horses"],
+    "sorcerer": ["proud", "reckless", "warm", "superstitious", "afraid to die", "boastful",
+                 "slow to speak", "suspicious", "cutting", "lustful", "forgets everything",
+                 "godless", "unkempt", "kind to children", "silent", "cautious", "greedy",
+                 "keeps a grudge"],
+    "monk": ["silent", "chaste", "asks nothing", "cautious", "godless", "slow to speak",
+             "keeps their word", "proud", "cold", "generous", "kind to children", "afraid of water",
+             "fastidious", "remembers everything", "unafraid to die", "cutting", "keeps a grudge",
+             "afraid to die"],
+    "barbarian": ["reckless", "warm", "drinks", "unafraid to die", "keeps a grudge", "protective",
+                  "boastful", "afraid of water", "godless", "superstitious", "unkempt",
+                  "quick to laugh", "cold", "proud", "asks nothing", "kind to children",
+                  "afraid to die", "fond of horses"],
+    "warlock": ["suspicious", "a good liar", "greedy", "proud", "afraid to die", "nosy", "godless",
+                "blasphemous", "keeps a grudge", "cutting", "slow to speak", "cautious", "lustful",
+                "drinks", "unkempt", "forgets everything", "boastful"]
+  },
+
+  "forbidden": [
+    { "race": "dwarf", "class": "ranger", "why": "Dwarves do not go into the woods. They find their way in stone and iron, nowhere else." },
+    { "race": "dwarf", "class": "druid", "why": "Dwarves do not make covenants with forests. They make them with veins of ore." },
+    { "race": "halfling", "class": "barbarian", "why": "There are no halfling warbands. They are the ones other people protect." },
+    { "race": "half_orc", "class": "paladin", "why": "The temple only anoints those of unblemished blood. Half-orcs are not admitted." },
+    { "race": "tiefling", "class": "paladin", "why": "There is someone else's debt in a tiefling's blood, and the temple does not accept it." },
+    { "race": "elf", "class": "warlock", "why": "Elves remember the name of every devil, so they never sign." }
+  ],
+
+  "voice_samples": [
+    "The sword is rented. The man is not.",
+    "My master said never borrow from a wizard. He never said why.",
+    "Dwarves do not go into the woods. Not because of the trees \u2014 because the woods hold grudges.",
+    "Nobody signs contracts around here. The ones who did moved away, or stopped moving."
+  ]
+}

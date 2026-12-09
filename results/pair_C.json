@@ -1,0 +1,31 @@
+{
+  "tag": "rules+ledger_L3_8",
+  "arm": "rules+ledger",
+  "level": 3,
+  "cards": [
+    {
+      "text": "World: Kingdom of Stonebridge — Magic, divine power and old contracts are all real, and all of them keep to their own rules. What does not belong in this world is not power itself but combinations that break the rules: an elf does not sign a devil's contract, the temple does not take half-orcs, and a wizard cannot lift a greataxe.\nArchetype: Elf Storm Kin\nName: Draikum Northwatch\nRace: Elf (Long-lived enough to have seen everything, and in no hurry about any of it.)\nClass: Barbarian\nWeapon: Spear\nTraits: keeps a grudge, protective, superstitious\nAbilities:\n  - Painless — cost: you keep going until you drop"
+    },
+    {
+      "text": "World: Kingdom of Stonebridge — Magic, divine power and old contracts are all real, and all of them keep to their own rules. What does not belong in this world is not power itself but combinations that break the rules: an elf does not sign a devil's contract, the temple does not take half-orcs, and a wizard cannot lift a greataxe.\nArchetype: Human Oath Bearer\nName: Lithuron Longstride\nRace: Human (The most numerous. Expert at nothing, excluded from nothing.)\nClass: Paladin\nWeapon: Shield\nTraits: asks nothing, generous, unafraid to die\nAbilities:\n  - Sanctuary — cost: you stand outside it"
+    },
+    {
+      "text": "World: Kingdom of Stonebridge — Magic, divine power and old contracts are all real, and all of them keep to their own rules. What does not belong in this world is not power itself but combinations that break the rules: an elf does not sign a devil's contract, the temple does not take half-orcs, and a wizard cannot lift a greataxe.\nArchetype: Dwarf Storm Kin\nName: Tialend Quarry\nRace: Dwarf (Raised in stone and distrustful of anything that moves, trees and boats included.)\nClass: Barbarian\nWeapon: Greatclub\nTraits: godless, keeps a grudge, unkempt\nAbilities:\n  - Rage — cost: you do not remember what you did"
+    },
+    {
+      "text": "World: Kingdom of Stonebridge — Magic, divine power and old contracts are all real, and all of them keep to their own rules. What does not belong in this world is not power itself but combinations that break the rules: an elf does not sign a devil's contract, the temple does not take half-orcs, and a wizard cannot lift a greataxe.\nArchetype: Halfling Anointed Hand\nName: Giagir Fairholt\nRace: Halfling (Small, lucky, and reluctant to be pulled into anything large.)\nClass: Cleric\nWeapon: Warhammer\nTraits: cautious, generous, keeps their word\nAbilities:\n  - Healing Hand — cost: those you heal dream of you"
+    },
+    {
+      "text": "World: Kingdom of Stonebridge — Magic, divine power and old contracts are all real, and all of them keep to their own rules. What does not belong in this world is not power itself but combinations that break the rules: an elf does not sign a devil's contract, the temple does not take half-orcs, and a wizard cannot lift a greataxe.\nArchetype: Tiefling Gutter Knife\nName: Faidia Fairholt\nRace: Tiefling (There is someone else's debt in the blood, and it is the first thing anyone sees.)\nClass: Rogue\nWeapon: Crossbow\nTraits: greedy, quick to laugh, suspicious\nAbilities:\n  - See Lies — cost: the headache stays\n  - Silent Step — cost: your own footsteps arrive late"
+    },
+    {
+      "text": "World: Kingdom of Stonebridge — Magic, divine power and old contracts are all real, and all of them keep to their own rules. What does not belong in this world is not power itself but combinations that break the rules: an elf does not sign a devil's contract, the temple does not take half-orcs, and a wizard cannot lift a greataxe.\nArchetype: Dwarf Tower Scholar\nName: Yigrol Redmayne\nRace: Dwarf (Raised in stone and distrustful of anything that moves, trees and boats included.)\nClass: Wizard\nWeapon: Wand\nTraits: cutting, forgets everything, nosy\nAbilities:\n  - Foresight — cost: what you see is the blow that lands"
+    },
+    {
+      "text": "World: Kingdom of Stonebridge — Magic, divine power and old contracts are all real, and all of them keep to their own rules. What does not belong in this world is not power itself but combinations that break the rules: an elf does not sign a devil's contract, the temple does not take half-orcs, and a wizard cannot lift a greataxe.\nArchetype: Half-orc Empty Hand\nName: Welian Gallowsend\nRace: Half-orc (Neither side fully claims them, so most of them rely on themselves.)\nClass: Monk\nWeapon: Unarmed\nTraits: godless, silent, slow to speak\nAbilities:\n  - Tireless — cost: you do not remember resting"
+    },
+    {
+      "text": "World: Kingdom of Stonebridge — Magic, divine power and old contracts are all real, and all of them keep to their own rules. What does not belong in this world is not power itself but combinations that break the rules: an elf does not sign a devil's contract, the temple does not take half-orcs, and a wizard cannot lift a greataxe.\nArchetype: Half-orc Root Speaker\nName: Norimaill Brightwater\nRace: Half-orc (Neither side fully claims them, so most of them rely on themselves.)\nClass: Druid\nWeapon: Sling\nTraits: afraid of water, asks nothing, superstitious\nAbilities:\n  - Beast Tongue — cost: you start picking up their calls\n  - Shapeshift — cost: only trees that already grow here"
+    }
+  ]
+}

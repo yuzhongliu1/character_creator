@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Character Creator — preview</title>
+<style>
+  :root{--ink:#1a1a18;--muted:#6e6c63;--faint:#9c9a91;--green:#1f3a32;--line:#e2dfd4;--sand:#f7f6f1;--bg:#fbfaf6;--gold:#a97448}
+  *{box-sizing:border-box}
+  body{margin:0;padding:52px 40px 90px;background:var(--bg);color:var(--ink);
+    font:15px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;max-width:1120px;margin:0 auto}
+  .rule{width:72px;height:4px;background:var(--gold);margin-bottom:20px}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  h1{font-size:38px;line-height:1.1;margin:0 0 8px;color:var(--green)}
+  .sub{color:var(--muted);margin:0 0 28px}
+  h2{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--green);
+     margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h2 span{color:var(--faint);font-weight:400;letter-spacing:.02em;text-transform:none;font-size:12px;margin-left:10px}
+  .stats{display:flex;gap:14px;flex-wrap:wrap}
+  .stat{flex:1;min-width:150px;background:var(--green);color:#fff;padding:16px 18px;border-radius:4px}
+  .stat b{display:block;font-size:26px;line-height:1.1}
+  .stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.72}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+     background:var(--green);padding:8px 10px}
+  td{padding:9px 10px;border-bottom:1px solid var(--line)}
+  tr:nth-child(even) td{background:#f4f3ee}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;position:relative}
+  .no{font:11px/1 Consolas,monospace;color:var(--gold);letter-spacing:.1em;margin-bottom:8px}
+  pre{margin:0;font:12.5px/1.55 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;color:#33322d}
+  .note{color:var(--muted);font-size:13px;margin-top:10px}
+  .flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:12px/1 Consolas,monospace;color:var(--muted)}
+  .flow b{background:var(--sand);border:1px solid var(--line);padding:8px 12px;border-radius:3px;color:var(--ink);font-weight:600}
+  .flow .hit{background:var(--green);border-color:var(--green);color:#fff}
+  .foot{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+</style></head><body>
+
+<div class="rule"></div>
+<div class="eyebrow">Generative AI · course project · preview</div>
+<h1>Character Creator</h1>
+<p class="sub">Rules decide who the character is. The model decides how they are described.</p>
+
+<div class="stats">
+  <div class="stat"><b>6</b><span>races</span></div>
+  <div class="stat"><b>12</b><span>classes</span></div>
+  <div class="stat"><b>31</b><span>abilities</span></div>
+  <div class="stat"><b>40</b><span>traits</span></div>
+  <div class="stat"><b>6.2M</b><span>combinations</span></div>
+</div>
+
+<h2>The pipeline <span>four layers, the model only writes</span></h2>
+<div class="flow">
+  <b>World pack</b> → <b>Rule engine</b> → <b class="hit">Character sheet</b> → <b>Model</b> → prose
+</div>
+<p class="note">The sheet is JSON, and it is the only thing the two of us had to agree on.
+Everything mechanical — race, class, weapon, traits, abilities — is final before the model is called.</p>
+
+<h2>What the rule engine produces <span>eight from one batch, with the ledger on</span></h2>
+<div class="grid">
+<div class="card"><div class="no">01</div><pre>Archetype: Elf Storm Kin
+Name: Draikum Northwatch
+Race: Elf (Long-lived enough to have seen everything, and in no hurry about any of it.)
+Class: Barbarian
+Weapon: Spear
+Traits: keeps a grudge, protective, superstitious
+Abilities:
+  - Painless — cost: you keep going until you drop</pre></div><div class="card"><div class="no">02</div><pre>Archetype: Human Oath Bearer
+Name: Lithuron Longstride
+Race: Human (The most numerous. Expert at nothing, excluded from nothing.)
+Class: Paladin
+Weapon: Shield
+Traits: asks nothing, generous, unafraid to die
+Abilities:
+  - Sanctuary — cost: you stand outside it</pre></div><div class="card"><div class="no">03</div><pre>Archetype: Dwarf Storm Kin
+Name: Tialend Quarry
+Race: Dwarf (Raised in stone and distrustful of anything that moves, trees and boats included.)
+Class: Barbarian
+Weapon: Greatclub
+Traits: godless, keeps a grudge, unkempt
+Abilities:
+  - Rage — cost: you do not remember what you did</pre></div><div class="card"><div class="no">04</div><pre>Archetype: Halfling Anointed Hand
+Name: Giagir Fairholt
+Race: Halfling (Small, lucky, and reluctant to be pulled into anything large.)
+Class: Cleric
+Weapon: Warhammer
+Traits: cautious, generous, keeps their word
+Abilities:
+  - Healing Hand — cost: those you heal dream of you</pre></div><div class="card"><div class="no">05</div><pre>Archetype: Tiefling Gutter Knife
+Name: Faidia Fairholt
+Race: Tiefling (There is someone else's debt in the blood, and it is the first thing anyone sees.)
+Class: Rogue
+Weapon: Crossbow
+Traits: greedy, quick to laugh, suspicious
+Abilities:
+  - See Lies — cost: the headache stays
+  - Silent Step — cost: your own footsteps arrive late</pre></div><div class="card"><div class="no">06</div><pre>Archetype: Dwarf Tower Scholar
+Name: Yigrol Redmayne
+Race: Dwarf (Raised in stone and distrustful of anything that moves, trees and boats included.)
+Class: Wizard
+Weapon: Wand
+Traits: cutting, forgets everything, nosy
+Abilities:
+  - Foresight — cost: what you see is the blow that lands</pre></div><div class="card"><div class="no">07</div><pre>Archetype: Half-orc Empty Hand
+Name: Welian Gallowsend
+Race: Half-orc (Neither side fully claims them, so most of them rely on themselves.)
+Class: Monk
+Weapon: Unarmed
+Traits: godless, silent, slow to speak
+Abilities:
+  - Tireless — cost: you do not remember resting</pre></div><div class="card"><div class="no">08</div><pre>Archetype: Half-orc Root Speaker
+Name: Norimaill Brightwater
+Race: Half-orc (Neither side fully claims them, so most of them rely on themselves.)
+Class: Druid
+Weapon: Sling
+Traits: afraid of water, asks nothing, superstitious
+Abilities:
+  - Beast Tongue — cost: you start picking up their calls
+  - Shapeshift — cost: only trees that already grow here</pre></div>
+</div>
+
+<h2>Measured <span>100 characters per arm, seeds fixed</span></h2>
+<table>
+<tr><th>Arm</th><th>Unique signatures</th><th>Top class share</th><th>Race/class coverage</th><th>Legality</th></tr>
+<tr><td>rules L1</td><td>100/100</td><td>15%</td><td>50/66</td><td>100%</td></tr><tr><td>rules L2</td><td>100/100</td><td>14%</td><td>51/66</td><td>100%</td></tr><tr><td>rules L3</td><td>100/100</td><td>14%</td><td>51/66</td><td>100%</td></tr><tr><td>rules L4</td><td>100/100</td><td>20%</td><td>30/66</td><td>100%</td></tr><tr><td>rules + ledger L3</td><td>100/100</td><td>12%</td><td>50/66</td><td>100%</td></tr>
+</table>
+<p class="note">Legality is free; variety is not. Tightening from L3 to L4 pushes the top class
+from 14% to 20% and halves coverage. The ledger pulls it back to 12%.</p>
+
+<h2>What the model never sees <span>the boundary is written into the prompt</span></h2>
+<pre style="background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px">FIXED — do not change, add or replace any of these:
+  race: Half-orc
+  class: Cleric
+  weapon: Staff
+  traits: devout, proud, slow to speak
+  ability: Oracle — must carry the cost: you forget the question afterwards
+
+NOT ALLOWED:
+  - any race or class other than the two above
+  - any ability, spell or power that is not listed above
+  - changing the cost of an ability, or removing it</pre>
+<p class="note">If the model drifts anyway, the mechanical fields are overwritten with the sheet
+before anything is saved, and the prose is checked for another class or race name appearing.</p>
+
+<div class="foot">
+  Generated from <code>data/stonebridge.json</code> and <code>results/</code>.
+  Run <code>streamlit run app.py</code> for the interactive version,
+  <code>python smoke.py</code> for the offline checks.
+</div>
+
+</body></html>

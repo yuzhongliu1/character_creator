@@ -1,0 +1,31 @@
+{
+  "count": 100,
+  "unique_signatures": 100,
+  "top_signature_share": 0.01,
+  "top_signature_count": 1,
+  "top_class": [
+    "rogue",
+    20
+  ],
+  "top_class_share": 0.2,
+  "class_coverage": 12,
+  "race_class_coverage": 30,
+  "race_class_space": 66,
+  "top_trait": [
+    "cautious",
+    33
+  ],
+  "top_ability": [
+    "tireless",
+    13
+  ],
+  "max_pair_similarity": 0.7281553398058253,
+  "legality": 1.0,
+  "illegal": [],
+  "arm": "rules",
+  "level": 4,
+  "level_label": "L4 — tight",
+  "seed": 42,
+  "world": "Kingdom of Stonebridge",
+  "tag": "rules_L4_100"
+}

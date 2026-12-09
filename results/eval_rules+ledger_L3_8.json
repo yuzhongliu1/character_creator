@@ -1,0 +1,31 @@
+{
+  "count": 8,
+  "unique_signatures": 8,
+  "top_signature_share": 0.125,
+  "top_signature_count": 1,
+  "top_class": [
+    "barbarian",
+    2
+  ],
+  "top_class_share": 0.25,
+  "class_coverage": 7,
+  "race_class_coverage": 8,
+  "race_class_space": 66,
+  "top_trait": [
+    "keeps a grudge",
+    2
+  ],
+  "top_ability": [
+    "painless",
+    1
+  ],
+  "max_pair_similarity": 0.17763157894736842,
+  "legality": 1.0,
+  "illegal": [],
+  "arm": "rules+ledger",
+  "level": 3,
+  "level_label": "L3 — default",
+  "seed": 5,
+  "world": "Kingdom of Stonebridge",
+  "tag": "rules+ledger_L3_8"
+}

@@ -1,0 +1,14 @@
+{
+  "world_name": "The Lantern Archipelago",
+  "description": "A chain of islands where people navigate by living lanterns.",
+  "allowed_traits": ["sailing", "light_craft", "herbalism", "navigation"],
+  "forbidden_traits": ["time_travel", "unlimited_magic", "instant_teleportation"],
+  "required_fields": ["name", "role", "personality", "traits", "goal", "weakness"],
+  "conflicts": [
+    {
+      "if_trait": "light_craft",
+      "forbid_trait": "cannot_see_light",
+      "reason": "A character who cannot see light cannot practise light craft in this prototype's rules."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "count": 100,
+  "unique_signatures": 100,
+  "top_signature_share": 0.01,
+  "top_signature_count": 1,
+  "top_class": [
+    "fighter",
+    14
+  ],
+  "top_class_share": 0.14,
+  "class_coverage": 12,
+  "race_class_coverage": 51,
+  "race_class_space": 66,
+  "top_trait": [
+    "godless",
+    19
+  ],
+  "top_ability": [
+    "magic_missile",
+    12
+  ],
+  "max_pair_similarity": 0.75,
+  "legality": 1.0,
+  "illegal": [],
+  "arm": "rules",
+  "level": 3,
+  "level_label": "L3 — default",
+  "seed": 42,
+  "world": "Kingdom of Stonebridge",
+  "tag": "rules_L3_100"
+}
