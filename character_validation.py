@@ -1,9 +1,7 @@
 """Format character details and check them against the world pack."""
 
 from __future__ import annotations
-
 from typing import Any
-
 from world_data import archetype_of, blocked_pairs, class_map, race_map
 
 

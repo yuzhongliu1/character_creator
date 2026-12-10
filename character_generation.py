@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import re
 from typing import Any
-
 from api_client import ask_deepseek, text_model
 from character_rules import constraints_text, describe
 from world_data import name_candidates

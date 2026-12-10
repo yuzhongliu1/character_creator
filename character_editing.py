@@ -5,7 +5,6 @@ from __future__ import annotations
 import copy
 import random
 from typing import Any
-
 from character_builder import _weighted_pick
 from world_data import (
     DEFAULT_LEVEL,
