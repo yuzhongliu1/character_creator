@@ -4,8 +4,8 @@ from __future__ import annotations
 import sys
 import api_client
 import character_generation
-import worldpack
-import engine
+from character_builder import make_sheet
+from world_data import load_pack
 
 PROBE_SYSTEM = "Reply with the single word OK and nothing else."
 
@@ -28,13 +28,12 @@ def main() -> int:
     print("\n3. full pipeline, one beat")
 
 
-    pack = worldpack.load_pack("stonebridge")
-    sheet = worldpack.make_sheet(
+    pack = load_pack("stonebridge")
+    sheet = make_sheet(
         pack, "dwarf", "fighter", weapon="warhammer",
         traits=["proud", "silent", "cold"], ability_ids=["shieldwall"], level=3,
     )
-    weakness = engine.derive_weakness(pack, sheet)
-    cards = character_generation.draft_cards(pack, sheet, {"weakness": weakness["line"]}, 0.7)
+    cards = character_generation.draft_cards(pack, sheet, {}, 0.7)
     print(f"   draft_cards: {len(cards)} card(s)")
 
     character = character_generation.finalize_character(
@@ -43,7 +42,6 @@ def main() -> int:
         sheet=sheet,
         pack=pack,
         temperature=0.7,
-        weakness=weakness,
     )
     if character:
         print(f"   finalize_character: ok — {character.get('name')}")
