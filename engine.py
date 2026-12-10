@@ -13,7 +13,10 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-import worldpack
+import character_builder as builder
+import character_validation as validation
+import diversity
+import world_data
 
 LEDGER_PATH = Path(__file__).parent / "output" / "ledger.json"
 
@@ -111,7 +114,7 @@ def batch_roll(
     pack: dict[str, Any],
     n: int,
     seed: int | None = None,
-    level: int = worldpack.DEFAULT_LEVEL,
+    level: int = world_data.DEFAULT_LEVEL,
     use_ledger: bool = False,
     ledger: Ledger | None = None,
     dedupe: float = 0.0,
@@ -132,13 +135,13 @@ def batch_roll(
 
     while len(sheets) < n and attempts < budget:
         attempts += 1
-        candidate = worldpack.roll(pack, seed=base.randrange(1, 10**9), ledger=live, level=level)
-        text = worldpack.sheet_text(pack, candidate)
+        candidate = builder.roll(pack, seed=base.randrange(1, 10**9), ledger=live, level=level)
+        text = diversity.sheet_text(pack, candidate)
         if dedupe > 0 and texts:
             tries = 0
-            while tries < retries and max(worldpack.text_similarity(text, t) for t in texts) > dedupe:
-                candidate = worldpack.roll(pack, seed=base.randrange(1, 10**9), ledger=live, level=level)
-                text = worldpack.sheet_text(pack, candidate)
+            while tries < retries and max(diversity.text_similarity(text, t) for t in texts) > dedupe:
+                candidate = builder.roll(pack, seed=base.randrange(1, 10**9), ledger=live, level=level)
+                text = diversity.sheet_text(pack, candidate)
                 tries += 1
         sheets.append(candidate)
         texts.append(text)
@@ -169,15 +172,15 @@ def stats(pack: dict[str, Any], sheets: list[dict[str, Any]]) -> dict[str, Any]:
 
     illegal = []
     for s in sheets:
-        issues = worldpack.validate_sheet(pack, s)
+        issues = validation.validate_sheet(pack, s)
         if issues:
             illegal.append({"name": s.get("name"), "issues": issues})
 
-    texts = [worldpack.sheet_text(pack, s) for s in sheets]
-    pair = worldpack.most_similar(texts) if len(texts) > 1 else (-1, -1, 0.0)
+    texts = [diversity.sheet_text(pack, s) for s in sheets]
+    pair = diversity.most_similar(texts) if len(texts) > 1 else (-1, -1, 0.0)
 
     valid_pairs = len({(r["id"], c["id"]) for r in pack["races"] for c in pack["classes"]}) - len(
-        worldpack.blocked_pairs(pack)
+        world_data.blocked_pairs(pack)
     )
     return {
         "count": len(sheets),

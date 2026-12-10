@@ -17,7 +17,8 @@ from pathlib import Path
 from typing import Any
 
 import engine
-import worldpack
+import character_validation as validation
+import world_data
 
 OUT_DIR = Path(__file__).parent / "results"
 
@@ -54,7 +55,7 @@ def describe_sheets(pack: dict[str, Any], sheets: list[dict[str, Any]]) -> list[
     """Readable cards, for the pair test and for the report's appendix."""
     cards: list[dict[str, str]] = []
     for s in sheets:
-        card = {"text": worldpack.describe(pack, s)}
+        card = {"text": validation.describe(pack, s)}
         if s.get("goal"):
             card["text"] += f"\nGoal: {s['goal']}"
         if s.get("weakness"):
@@ -69,7 +70,7 @@ def main() -> None:
     parser.add_argument("--arm", choices=["rules", "rules+ledger", "baseline"], default="rules")
     parser.add_argument("--n", type=int, default=100)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--level", type=int, default=worldpack.DEFAULT_LEVEL, choices=[1, 2, 3, 4])
+    parser.add_argument("--level", type=int, default=world_data.DEFAULT_LEVEL, choices=[1, 2, 3, 4])
     parser.add_argument("--temperature", type=float, default=0.7)
     parser.add_argument("--goal", type=str, default="")
     parser.add_argument("--out", type=Path, help="Where to write the JSON result")
@@ -80,7 +81,7 @@ def main() -> None:
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 
-    pack = worldpack.load_pack(args.world)
+    pack = world_data.load_pack(args.world)
     tag = f"{args.arm}_L{args.level}_{args.n}"
 
     if args.arm == "baseline":
@@ -93,7 +94,7 @@ def main() -> None:
         {
             "arm": args.arm,
             "level": args.level,
-            "level_label": worldpack.level_label(args.level),
+            "level_label": world_data.level_label(args.level),
             "seed": args.seed,
             "world": pack["name"],
             "tag": tag,

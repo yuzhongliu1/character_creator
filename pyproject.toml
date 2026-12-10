@@ -17,5 +17,10 @@ web = ["streamlit>=1.40,<2"]
 character-creator = "cli:main"
 
 [tool.setuptools]
-py-modules = ["cli", "validator", "worldpack", "engine", "baseline", "evaluate", "smoke", "associations"]
+py-modules = [
+  "cli", "validator", "world_data", "character_builder", "character_editing",
+  "character_validation", "diversity",
+  "engine", "baseline", "evaluate", "smoke", "associations", "api_client",
+  "character_generation", "character_service",
+]
 

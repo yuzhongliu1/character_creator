@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from associations import ask_deepseek
+from api_client import ask_deepseek
 
 
 def _catalog(pack: dict[str, Any]) -> str:

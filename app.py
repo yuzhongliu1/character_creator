@@ -1,255 +1,173 @@
 from __future__ import annotations
-
-import json
-from pathlib import Path
-from typing import Any
-
 import streamlit as st
+import character_service as service
 
-import engine
-import worldpack
-from associations import (
-    draft_cards,
-    explain,
-    finalize_character,
-    generate_image,
-    generate_image_prompt,
-)
-
-PROJECT_DIR = Path(__file__).parent
-CHARACTER_PATH = PROJECT_DIR / "output" / "final_character.json"
 TEMP_KEY = "creativity_temperature"
 
 
-def character_to_markdown(character: dict[str, Any]) -> str:
-    sheet = character.get("sheet", {}) or {}
-    lines = [f"# {character.get('name', 'Unnamed')}", ""]
-    if sheet.get("archetype"):
-        lines += [f"*{sheet['archetype']}*", ""]
-    table = [
-        ("Race", sheet.get("race")),
-        ("Class", sheet.get("class")),
-        ("Role", character.get("role")),
-        ("Age", character.get("age")),
-        ("Weapon", sheet.get("weapon")),
-        ("Traits", ", ".join(sheet.get("traits", []) or [])),
-    ]
-    for label, value in table:
-        if value:
-            lines.append(f"- **{label}:** {value}")
-    abilities = sheet.get("abilities") or []
-    if abilities:
-        lines += ["", "## Abilities"]
-        for ability in abilities:
-            lines.append(f"- **{ability.get('id')}** — cost: {ability.get('cost')}")
-    arc = character.get("arc") or {}
-    for beat in ("before", "turn", "now"):
-        if arc.get(beat):
-            lines += ["", f"## {beat.capitalize()}", "", arc[beat]]
-    for heading, key in (("Appearance", "appearance"), ("Personality", "personality"),
-                         ("Goal", "goal"), ("Weakness", "weakness")):
-        value = character.get(key)
-        if not value:
-            continue
-        lines += ["", f"## {heading}", ""]
-        if isinstance(value, list):
-            lines += [f"- {item}" for item in value]
-        else:
-            lines.append(str(value))
-    return "\n".join(lines) + "\n"
-
-
-def save_character(character: dict[str, Any]) -> None:
-    CHARACTER_PATH.parent.mkdir(parents=True, exist_ok=True)
-    CHARACTER_PATH.write_text(
-        json.dumps(character, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-
-
 def reset_downstream() -> None:
+    # Clear outputs that depend on a character sheet.
     for key in (
-        "cards", "picked_card", "generated_choices", "final_character",
-        "character_image", "choice_error", "character_error", "image_error",
+        "cards", "picked_card", "final_character", "character_image",
         "validation_notes", "register", "sheet", "weakness",
     ):
         st.session_state.pop(key, None)
 
 
-# ──────────────────────────────────────────────────────────────
+# set streamlit page
+# page configuration
+# come before Streamlit renders any page elements
 st.set_page_config(page_title="Character Creator", page_icon="✨", layout="wide")
 st.title("Character Creator")
 st.caption("You decide who the character is. The model helps you see them.")
 
-pack_names = worldpack.list_packs()
+pack_names = service.world_names()
 if not pack_names:
-    st.error("No world pack found in data/. Add a .yaml pack and reload.")
+    st.info("No world pack.")
     st.stop()
 
+# sidebar controls the world rules and creativity level
+# widget changes rerun this script; session state keeps values between those reruns
 with st.sidebar:
     st.subheader("World")
     pack_id = st.selectbox("World pack", pack_names)
-    pack = worldpack.load_pack(pack_id)
+    pack = service.load_world(pack_id)
     st.caption(pack["premise"])
 
+    levels = service.constraint_levels()
     level = st.select_slider(
         "Constraint level",
-        options=[1, 2, 3, 4],
-        value=worldpack.DEFAULT_LEVEL,
-        format_func=lambda v: worldpack.LEVELS[v]["label"],
+        options=list(levels),
+        value=service.default_constraint_level(),
+        format_func=lambda value: levels[value]["label"],
         help="How wide the pool of open traits and abilities is.",
     )
     st.session_state["level"] = level
 
     temperature = st.slider(
-        "Creativity temperature",
-        0.0, 2.0, 0.7, 0.1,
-        help="How far the model is allowed to reach. Applies to the readings and to the prose.",
+        "Creativity temperature", 0.0, 2.0, 0.7, 0.1,
+        help="Applies to story readings and prose generation.",
     )
     st.session_state[TEMP_KEY] = temperature
-
     st.divider()
-    st.caption(
-        "The pack exists to stop two things: combinations that break the fiction, "
-        "and a batch of characters that all read the same."
-    )
+    st.caption("The world pack limits invalid combinations and helps reduce repetition.")
 
-rmap = worldpack.race_map(pack)
-cmap = worldpack.class_map(pack)
-
-# ── 1. build the character ──
+# 1. The user and rule engine decide the character sheet.
 st.subheader("1 · Build the character")
-
 name = st.text_input(
     "Name", placeholder="Leave empty and the pack's phonology proposes one", key="in_name"
 )
 
+races = service.race_options(pack)
+# columns place related inputs side by side;
+# selectbox keys preserve user selections
 left, right = st.columns(2)
-race_id = left.selectbox(
-    "Race", [r["id"] for r in pack["races"]], format_func=lambda k: rmap[k]["name"], key="in_race"
-)
-available = worldpack.classes_for_race(pack, race_id)
+race_id = left.selectbox("Race", list(races), format_func=lambda key: races[key], key="in_race")
+classes = service.class_options(pack, race_id)
 class_id = right.selectbox(
-    "Class", [c["id"] for c in available], format_func=lambda k: cmap[k]["name"], key="in_class"
+    "Class", list(classes), format_func=lambda key: classes[key], key="in_class"
 )
 
-blocked = [
-    f"{rmap[race_id]['name']} cannot be a {cmap[c['id']]['name']}: "
-    f"{worldpack.blocked_pairs(pack)[(race_id, c['id'])]}"
-    for c in pack["classes"]
-    if (race_id, c["id"]) in worldpack.blocked_pairs(pack)
-]
+blocked = service.blocked_class_notes(pack, race_id)
 if blocked:
-    with st.expander(f"{len(blocked)} of the twelve classes are closed to {rmap[race_id]['name']}"):
-        for line in blocked:
-            st.caption(f"· {line}")
+    with st.expander(f"{len(blocked)} classes are closed to {races[race_id]}"):
+        for note in blocked:
+            st.caption(f"· {note}")
 
-cls = cmap[class_id]
-opts = worldpack.options_for_class(pack, class_id, level)
+weapons = service.weapon_options(pack, class_id)
+traits_available = service.trait_options(pack, class_id, level)
+abilities_available = service.ability_options(pack, class_id)
 
 left, right = st.columns(2)
-weapon = left.selectbox(
-    "Weapon", cls["weapons"], format_func=lambda k: pack["weapons"][k], key="in_weapon"
+weapon = left.selectbox("Weapon", list(weapons), format_func=lambda key: weapons[key], key="in_weapon")
+right.text_input(
+    "Archetype", value=service.archetype(pack, race_id, class_id), disabled=True
 )
-right.text_input("Archetype", value=worldpack.archetype_of(pack, race_id, class_id), disabled=True)
 
-trait_col, trait_btn = st.columns([9, 1])
+trait_col, trait_button = st.columns([9, 1])
 picked_traits = trait_col.multiselect(
     "Traits — as many as you want",
-    opts["traits"],
+    traits_available,
     key="in_traits",
-    help="Only the traits this class opens. Nothing else is legal here.",
+    help="Only traits allowed for this class are listed.",
 )
-if trait_btn.button("⟳", key="rand_traits", help="Fill the trait slots at random (three is the sampling default)"):
-    suggestion = worldpack.fill_sheet(
-        pack,
-        worldpack.make_sheet(pack, race_id, class_id, weapon=weapon, traits=[], ability_ids=[]),
-        level=level,
+if trait_button.button("⟳", key="rand_traits", help="Suggest traits"):
+    # update the widget value before rerunning so the suggestion appears in the multiselect
+    st.session_state["in_traits"] = service.suggest_traits(
+        pack, race_id, class_id, weapon, level
     )
-    st.session_state["in_traits"] = suggestion["traits"]
     st.rerun()
 
-ability_col, ability_btn = st.columns([9, 1])
+ability_col, ability_button = st.columns([9, 1])
 picked_abilities = ability_col.multiselect(
     "Abilities — as many as you want",
-    cls["abilities"],
-    format_func=lambda k: pack["abilities"][k]["name"],
+    list(abilities_available),
+    format_func=lambda key: abilities_available[key]["name"],
     key="in_abilities",
 )
-if ability_btn.button("⟳", key="rand_abilities", help="Fill the ability slots at random"):
-    suggestion = worldpack.fill_sheet(
-        pack,
-        worldpack.make_sheet(pack, race_id, class_id, weapon=weapon, traits=[], ability_ids=[]),
-        level=level,
+if ability_button.button("⟳", key="rand_abilities", help="Suggest abilities"):
+    # streamlit reruns the script after the click and redraws the updated selection.
+    st.session_state["in_abilities"] = service.suggest_abilities(
+        pack, race_id, class_id, weapon, level
     )
-    st.session_state["in_abilities"] = [a["id"] for a in suggestion["abilities"]]
     st.rerun()
 
-for aid in picked_abilities:
-    entry = pack["abilities"][aid]
-    st.caption(f"· **{entry['name']}** — the price is {' / '.join(entry['cost'])}")
+for ability_id in picked_abilities:
+    ability = abilities_available[ability_id]
+    cost = " / ".join(ability["cost"])
+    st.caption(f"· **{ability['name']}** — the price is {cost}")
 
+# button is true only during the rerun caused by that click
 if st.button("Draft three readings", type="primary"):
     if not picked_traits:
         st.warning("Choose at least one trait.")
     elif not picked_abilities:
-        st.warning("Choose at least one ability. The weakness is derived from its cost.")
+        st.warning("Choose at least one ability. Its cost determines the weakness.")
     else:
-        sheet = worldpack.make_sheet(
-            pack, race_id, class_id, weapon=weapon,
-            traits=picked_traits, ability_ids=picked_abilities,
-            name=name.strip() or None, level=level, enforce_counts=False,
+        sheet, problems = service.build_sheet(
+            pack, race_id, class_id, weapon, picked_traits, picked_abilities,
+            name.strip(), level,
         )
-        problems = worldpack.validate_sheet(pack, sheet, exact_counts=False)
         if problems:
-            st.error("This combination is not legal in this world.")
+            st.warning("Choose a combination allowed by this world.")
             for problem in problems:
                 st.caption(f"· {problem}")
         else:
             reset_downstream()
-            weakness = engine.derive_weakness(pack, sheet)
+            weakness = service.derive_weakness(pack, sheet)
             st.session_state["sheet"] = sheet
             st.session_state["weakness"] = weakness
             with st.spinner("Reading the sheet three ways..."):
-                try:
-                    cards = draft_cards(
-                        pack, sheet, {"weakness": weakness["line"]},
-                        temperature=st.session_state.get(TEMP_KEY, 0.7),
-                    )
-                    failure = "" if cards else (
-                        explain() or "The model replied, but not in a shape that could be read."
-                    )
-                except Exception as error:  # noqa: BLE001
-                    cards = []
-                    failure = f"{type(error).__name__}: {error}"
+                cards = service.draft_readings(
+                    pack, sheet, weakness, st.session_state.get(TEMP_KEY, 0.7)
+                )
             if cards:
                 st.session_state["cards"] = cards
-                st.session_state.pop("card_error", None)
             else:
                 st.session_state.pop("cards", None)
-                st.session_state["card_error"] = failure
+                st.info("No readings were returned. Adjust the temperature and try again.")
 
+# keep generated data in session state so it remains visible across widget reruns
 sheet = st.session_state.get("sheet")
-
 if sheet:
     st.caption(f"Sheet ready: **{sheet['archetype']}** · {sheet['name']} · legal against the pack.")
     weakness = st.session_state.get("weakness") or {}
     if weakness:
         st.info(f"**Derived weakness** — from *{weakness['ability']}*: {weakness['line']}")
 
-# ── 2. pick a reading ──
+# 2. The model offers story angles without changing the character sheet.
 cards = st.session_state.get("cards")
 if sheet and cards:
     st.subheader("2 · Pick a reading")
     st.caption(
-        "The character is settled. These are three ways to tell it — each leans on a different "
-        "part of the sheet. Choosing one narrows what the model writes, not who the character is."
+        "The character is settled. Choose which part of the sheet the story should emphasize."
     )
     columns = st.columns(len(cards))
     for index, (column, card) in enumerate(zip(columns, cards)):
         with column:
             st.markdown(f"**{card.get('title') or f'Reading {index + 1}'}**")
             if card.get("anchor"):
-                st.caption(f"leans on: {card['anchor']}")
+                st.caption(f"Leans on: {card['anchor']}")
             if card.get("hook"):
                 st.markdown(f"> {card['hook']}")
             st.divider()
@@ -259,103 +177,58 @@ if sheet and cards:
                     st.session_state.pop(key, None)
                 st.rerun()
 elif sheet:
-    reason = st.session_state.get("card_error")
-    if reason:
-        st.error(f"No readings came back. {reason}")
-        st.caption(
-            "Run `python check_model.py` to see whether the key and the model name are right, "
-            "or lower the temperature and try again."
-        )
-    else:
-        st.caption("Three readings are one button away.")
+    st.caption("Three readings are one button away.")
     left, right = st.columns(2)
     if left.button("Draft again", type="secondary"):
-        st.session_state.pop("card_error", None)
         st.session_state.pop("sheet", None)
         st.rerun()
     if right.button("Continue without a reading"):
         st.session_state["picked_card"] = {"title": "", "anchor": "", "hook": ""}
         st.rerun()
 
-# ── 3. direction and prose ──
+# 3. The selected angle guides the prose; the rule engine keeps the facts fixed.
 picked = st.session_state.get("picked_card")
 if sheet and picked is not None:
+    # forms submit their text fields together when the user presses the submit button
     with st.form("direction_form"):
         st.subheader("3 · Direction")
         goal = st.text_input("Goal", placeholder="What does this character want?")
-        extra = st.text_area("Anything else", placeholder="Optional. Tone, scene, constraints.")
+        extra = st.text_area("Anything else", placeholder="Optional tone, scene or constraints.")
         st.caption(
             f"Temperature {st.session_state.get(TEMP_KEY, 0.7):.1f} · "
-            f"{worldpack.LEVELS[level]['label']} — both set in the sidebar."
+            f"{service.constraint_levels()[level]['label']} — set in the sidebar."
         )
         submitted = st.form_submit_button("Write the character", type="primary")
 
     if submitted:
         weakness = st.session_state.get("weakness")
-        request = {
-            "world": {"name": pack["name"], "premise": pack["premise"]},
-            "reading": picked,
-            "goal": goal.strip(),
-            "extra_requirements": extra.strip(),
-        }
-        temperature = st.session_state.get(TEMP_KEY, 0.7)
+        # Show progress while the service calls the language model
         with st.spinner("Writing the three beats..."):
-            try:
-                character = finalize_character(request, picked, sheet, pack, temperature, weakness=weakness)
-                notes: list[str] = []
-                if character:
-                    notes = worldpack.validate_generated_text(pack, sheet, character)
-                    if notes:
-                        character = finalize_character(
-                            request, picked, sheet, pack, temperature,
-                            feedback=notes, weakness=weakness,
-                        )
-                        notes = worldpack.validate_generated_text(pack, sheet, character) if character else []
-                    st.session_state["validation_notes"] = notes
-                    prose = " ".join(str(character.get(k, "")) for k in ("appearance", "backstory"))
-                    st.session_state["register"] = worldpack.register_score(pack, prose)
+            character, notes, register = service.write_character(
+                pack, sheet, picked, goal, extra,
+                st.session_state.get(TEMP_KEY, 0.7), weakness,
+            )
+        if character:
+            st.session_state["validation_notes"] = notes
+            st.session_state["register"] = register
+            st.session_state["final_character"] = character
+            st.session_state.pop("character_image", None)
+        else:
+            st.info("No character.")
 
-                if not character:
-                    reason = explain()
-                    st.session_state["character_error"] = (
-                        f"No character was returned. {reason}" if reason
-                        else "No character was returned. Please try again."
-                    )
-                else:
-                    character["sheet"] = {
-                        "archetype": sheet["archetype"],
-                        "race": sheet["race"],
-                        "class": sheet["class"],
-                        "weapon": sheet["weapon"],
-                        "traits": sheet["traits"],
-                        "abilities": sheet["abilities"],
-                        "seed": sheet.get("seed"),
-                    }
-                    character["reading"] = picked
-                    character["weakness_source"] = weakness or {}
-                    save_character(character)
-                    st.session_state["final_character"] = character
-                    st.session_state.pop("character_error", None)
-                    st.session_state.pop("character_image", None)
-            except Exception as error:  # noqa: BLE001
-                st.session_state["character_error"] = str(error)
-
-if "character_error" in st.session_state:
-    st.error(st.session_state["character_error"])
-
-# ── 4. result ──
+# 4. Show the profile and offer downloads and image generation
+# This section appears only after a character has been saved in session state
 if "final_character" in st.session_state:
     character = st.session_state["final_character"]
     st.subheader("4 · The character")
 
     notes = st.session_state.get("validation_notes") or []
-    register = st.session_state.get("register")
     if notes:
-        st.warning("The model drifted from the sheet — these parts are still off:")
+        st.warning("The model still differs from the character sheet:")
         for note in notes:
             st.caption(f"· {note}")
     else:
-        st.success("Checked against the pack: no drift, all three beats present.")
+        st.success("Checked against the world pack.")
 
     arc = character.get("arc") or {}
     if arc:
@@ -365,44 +238,40 @@ if "final_character" in st.session_state:
                 st.markdown(f"**{beat.capitalize()}**")
                 st.write(arc.get(beat, ""))
 
+    register = st.session_state.get("register")
     if register is not None:
-        st.caption(f"Register match (soft constraint, never a veto): {register:.2f}")
+        st.caption(f"Register match (soft constraint): {register:.2f}")
 
     with st.expander("Full record"):
         st.json(character)
 
+    # download buttons send the prepared file content directly to the browser
     st.download_button(
         "Download character JSON",
-        data=json.dumps(character, ensure_ascii=False, indent=2),
+        data=service.character_json(character),
         file_name="final_character.json",
         mime="application/json",
     )
     st.download_button(
         "Download character Markdown",
-        data=character_to_markdown(character),
+        data=service.character_markdown(character),
         file_name="final_character.md",
         mime="text/markdown",
     )
 
     if st.button("Generate character image"):
         st.session_state.pop("character_image", None)
-        st.session_state.pop("image_error", None)
         with st.spinner("Writing the image prompt and generating the portrait..."):
-            try:
-                prompt = generate_image_prompt(character, st.session_state.get(TEMP_KEY, 0.7))
-                image_data, content_type = generate_image(prompt)
-                if image_data:
-                    st.session_state["character_image"] = image_data
-                    st.session_state["image_type"] = content_type
-                else:
-                    st.session_state["image_error"] = "No image was returned. Please try again."
-            except Exception as error:  # noqa: BLE001
-                st.session_state["image_error"] = str(error)
-
-if "image_error" in st.session_state:
-    st.error(st.session_state["image_error"])
+            image_data = service.generate_character_image(
+                character, st.session_state.get(TEMP_KEY, 0.7)
+            )
+        if image_data:
+            st.session_state["character_image"] = image_data
+        else:
+            st.info("No image was returned. Adjust the prompt and try again.")
 
 if "character_image" in st.session_state:
+    # session state keeps the image available after Streamlit reruns the page
     st.image(st.session_state["character_image"], use_container_width=True)
     st.download_button(
         "Download character image",

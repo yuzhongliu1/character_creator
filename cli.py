@@ -15,7 +15,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-import worldpack
+import character_builder as builder
+import character_validation as validation
+import world_data
 from validator import validate_character, validate_world_rules
 
 
@@ -41,9 +43,9 @@ def load_world(path: Path) -> dict[str, Any]:
 
 def report_for_pack(args: argparse.Namespace, pack: dict[str, Any]) -> dict[str, Any]:
     if args.roll:
-        ledger = worldpack.new_ledger() if args.ledger else None
+        ledger = builder.new_ledger() if args.ledger else None
         sheets = [
-            worldpack.roll(pack, seed=None if args.seed is None else args.seed + i, ledger=ledger)
+            builder.roll(pack, seed=None if args.seed is None else args.seed + i, ledger=ledger)
             for i in range(args.n)
         ]
         return {"world": pack["name"], "count": len(sheets), "sheets": sheets}
@@ -51,9 +53,9 @@ def report_for_pack(args: argparse.Namespace, pack: dict[str, Any]) -> dict[str,
     if args.character:
         payload = load_json(args.character)
         sheet = payload.get("sheet", payload)
-        issues = worldpack.validate_sheet(pack, sheet)
+        issues = validation.validate_sheet(pack, sheet)
         if not issues and any(k in payload for k in ("role", "backstory")):
-            issues += worldpack.validate_generated_text(pack, sheet, payload)
+            issues += validation.validate_generated_text(pack, sheet, payload)
         return {
             "world": pack["name"],
             "character": sheet.get("name", "Unnamed"),
@@ -61,7 +63,7 @@ def report_for_pack(args: argparse.Namespace, pack: dict[str, Any]) -> dict[str,
             "issues": issues,
         }
 
-    blocked = worldpack.blocked_pairs(pack)
+    blocked = world_data.blocked_pairs(pack)
     pairs = [(r["id"], c["id"]) for r in pack["races"] for c in pack["classes"]]
     return {
         "world": pack["name"],
@@ -88,7 +90,7 @@ def main() -> None:
     args = parser.parse_args()
 
     raw = load_world(args.world)
-    if worldpack.is_pack(raw):
+    if world_data.is_pack(raw):
         report = report_for_pack(args, raw)
     else:
         if args.roll:
